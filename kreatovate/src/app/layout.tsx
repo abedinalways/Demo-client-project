@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Roboto } from "next/font/google";
+import "./globals.css";
+import LenisProvider from "@/providers/LenisProvider";
+import { ReactNode } from "react";
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700", "800"],
+  subsets: ["latin"],
+});
+
+const roboto = Roboto({
+  variable: "--font-roboto",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+export const metadata: Metadata = {
+  title: "Kreatovate | Marketing, Strategy & AI-Driven Business Consulting",
+  description:
+    "Kreatovate empowers businesses to transform ideas into measurable growth. Our marketing, automation, and AI consulting solutions drive innovation, scale impact, and build lasting customer loyalty.",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body
+        className={`${jakarta.variable} ${roboto.variable} antialiased bg-black`}
+      >
+        <LenisProvider>
+          <div id="page-root">{children}</div>
+        </LenisProvider>
+      </body>
+    </html>
+  );
+}
